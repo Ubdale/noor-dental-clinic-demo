@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  /* Clinical, calm — trust before personality */
+  --color-deep-900: #06282e;
+  --color-deep-800: #0f4c56;
+  --color-deep-600: #1c7684;
+  --color-deep-100: #d6ecef;
+  --color-deep-50: #eef7f7;
+
+  --color-slate-900: #14212a;
+  --color-slate-600: #4a5a66;
+  --color-slate-400: #8496a2;
+  --color-slate-200: #dfe6ea;
+  --color-slate-50: #f7fafb;
+
+  /* Single accent — used for the booking action only */
+  --color-coral-500: #e2664b;
+  --color-coral-600: #c9503a;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: #ffffff;
+    color: var(--color-slate-900);
+  }
+  ::selection {
+    background-color: var(--color-deep-800);
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-coral-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
