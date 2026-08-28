@@ -1,16 +1,55 @@
-# React + Vite
+# Noor Dental — clinic landing page
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A demo landing page for a family dental clinic, built as a template for local
+service businesses. Single page, mobile-first, WhatsApp-driven booking.
 
-Currently, two official plugins are available:
+**Noor Dental is not a real clinic.** Every name, price, review and phone number
+on this page is placeholder content written for demonstration.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React 19 + Vite
+- Tailwind CSS v4 (configured in `src/index.css`, no config file)
+- [Motion](https://motion.dev) for animation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build into dist/
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Reskinning this for a real client
+
+Almost everything a client changes lives in two files.
+
+**`src/lib/clinic.js`** — name, WhatsApp number, phone, email, address, Maps
+link and opening hours. The WhatsApp number must be in international format with
+no `+` or spaces (e.g. `923001234567`).
+
+**`src/index.css`** — the `@theme` block holds the entire palette. Change
+`--color-deep-*` for the brand and `--color-coral-*` for the booking action, and
+the whole page follows.
+
+Section copy (treatments, fees, dentists, reviews, FAQ) sits at the top of each
+file in `src/sections/` as a plain array. Replace the placeholder illustrations
+in `Hero.jsx` and `Team.jsx` with real photographs before launch.
+
+## Structure
+
+```
+src/
+  lib/clinic.js         all client-specific values
+  lib/motion.js         shared spring + stagger variants
+  components/Reveal.jsx scroll-reveal wrapper used by every section
+  components/StickyCta   mobile booking bar
+  sections/             one file per page section, composed in App.jsx
+```
+
+## Notes
+
+- Every animation respects `prefers-reduced-motion`.
+- No horizontal scroll at 360px.
+- No analytics, no cookies, no form backend — the contact path is a WhatsApp
+  deep link, so nothing is stored.
