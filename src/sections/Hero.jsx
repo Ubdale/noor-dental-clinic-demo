@@ -27,13 +27,15 @@ export default function Hero() {
       />
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[1fr_0.85fr]">
         <div>
-          <motion.p
-            {...step(0)}
-            className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-deep-800 shadow-sm"
-          >
-            <span className="h-2 w-2 rounded-full bg-green-500" />
-            Open today until 10 pm
-          </motion.p>
+          {clinic.openBadge && (
+            <motion.p
+              {...step(0)}
+              className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-deep-800 shadow-sm"
+            >
+              <span className="h-2 w-2 rounded-full bg-green-500" />
+              {clinic.openBadge}
+            </motion.p>
+          )}
 
           <motion.h1
             {...step(1)}
@@ -102,14 +104,16 @@ export default function Hero() {
               <path d="M0 330h320" stroke="currentColor" strokeWidth="0.75" />
             </svg>
           </div>
-          <motion.div
-            {...(reduce ? {} : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 } })}
-            transition={{ ...spring, delay: 0.4 }}
-            className="absolute -bottom-6 -left-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-slate-200 sm:-left-10"
-          >
-            <p className="text-3xl font-bold text-deep-800">4.9</p>
-            <p className="mt-1 text-sm text-slate-600">312 Google reviews</p>
-          </motion.div>
+          {clinic.reviews && (
+            <motion.div
+              {...(reduce ? {} : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 } })}
+              transition={{ ...spring, delay: 0.4 }}
+              className="absolute -bottom-6 -left-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-slate-200 sm:-left-10"
+            >
+              <p className="text-3xl font-bold text-deep-800">{clinic.reviews.rating}</p>
+              <p className="mt-1 text-sm text-slate-600">{clinic.reviews.count} Google reviews</p>
+            </motion.div>
+          )}
         </motion.div>
       </div>
     </section>

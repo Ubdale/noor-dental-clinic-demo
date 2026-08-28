@@ -26,7 +26,7 @@ export default function Navbar() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <a href="#top" className="flex items-center gap-2 font-semibold tracking-tight">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-deep-800 text-sm text-white">
-              N
+              {clinic.name.charAt(0)}
             </span>
             {clinic.name}
           </a>

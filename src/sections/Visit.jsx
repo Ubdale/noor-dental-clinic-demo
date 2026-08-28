@@ -78,7 +78,8 @@ export default function Visit() {
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-deep-600 pt-8 text-sm text-deep-100">
           <p className="font-semibold text-white">{clinic.name}</p>
           <p>
-            © {new Date().getFullYear()} {clinic.name}. PMDC registered.
+            © {new Date().getFullYear()} {clinic.name}
+            {clinic.registration ? `. ${clinic.registration}.` : '.'}
           </p>
         </div>
       </div>
